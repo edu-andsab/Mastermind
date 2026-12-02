@@ -4,7 +4,7 @@ kod = []
 Nummer = []
 Gissningar = []
 svar = []
-försök = 4
+försök = 0
 play = True
 #print(kod)
 print("Datorn kommer att slumpa fram en kod på fyra siffror mellan 1 och 6.\nDu ska försöka gissa denna kods siffror på max 12 drag.\nEfter respektive gissning så kommer du att få en respons:☑ rätt,☒ fel.\nFör de siffror som inte är med i koden ges ingen markering.\nDu kan välja mellan två svårighetsgrader\nLätt: Alla siffror är garanterat olika\nSvår: Det kan finnas upprepningar av en eller flera siffror")
@@ -18,6 +18,7 @@ def drag():
             print(i+1,"\n")
 
 while play:
+
     if förstag == True:
         förstag = False
         svårgrad = input("\nAnge önskad nivå: lättare (1), svårare (2) --> ")
@@ -39,7 +40,7 @@ while play:
                 
 
             
-    print(kod)
+    #print(kod)
         
     Gissad = []
     Gissa = input("Gissa talet ---> ")
@@ -60,12 +61,17 @@ while play:
                         Gissad.append("☒")
                         Nummer.remove(int(Gissa[index]))
                 
+            försök += 1
+            
             index += 1
             svar.append(" ".join(Gissad))
             drag()
             
-            if Gissad == ["✔","✔","✔","✔"]:
-                print("Du vann!")
+            if Gissad == ["✔","✔","✔","✔"] or försök == 12:
+                if Gissad ==	["✔","✔","✔","✔"]:
+                    print("Du vann!")
+                else:
+                    print("Du förlorade! Koden var",kod)
                 while True:
                     fråga = input("Vill du spela igen j/n")
                     if fråga.lower() == "j":
@@ -76,12 +82,12 @@ while play:
                         break
                     elif fråga.lower() == "n":
                         play = False
-                        break # Tillagd
+                        break
                     else:
                         print("Ogiltigt val! Skriv bara 'j' för ja eller 'n' för nej.")
-        else: # Tillagd
-            print("Du får bara skriva siffror!") # Tillagd
-    else: # Tillagd
+        else:
+            print("Du får bara skriva siffror!")
+    else:
         if Gissa.isdigit():
             print("Skriv bara 4 siffror!")
         else:
